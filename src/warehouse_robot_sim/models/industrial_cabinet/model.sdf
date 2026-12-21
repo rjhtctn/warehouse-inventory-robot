@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.12">
+  <model name="industrial_cabinet">
+    <static>true</static>
+    <link name="body">
+      <collision name="boundary_0">
+        <pose>0 0 0.925 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.24 0.52 1.85</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="industrial_cabinet_visual">
+        <geometry>
+          <mesh>
+            <uri>industrial_cabinet.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

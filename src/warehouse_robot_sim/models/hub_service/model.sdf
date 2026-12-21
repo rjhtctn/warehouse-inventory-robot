@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.12">
+  <model name="hub_service">
+    <static>true</static>
+    <link name="body">
+      <collision name="boundary_0">
+        <pose>0 0 0.44 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.28 0.82 0.88</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_1">
+        <pose>0 0 0.914 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.31 0.85 0.068</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="hub_service_visual">
+        <geometry>
+          <mesh>
+            <uri>hub_service.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

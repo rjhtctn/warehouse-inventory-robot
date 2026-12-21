@@ -1,0 +1,13 @@
+# Gazebo world coordinates only. Re-measure in the map frame after SLAM.
+frame: world
+units: {position: m, yaw: rad}
+spawn: {x: -2.80, y: 0.00, yaw: 0.0}
+destinations:
+  storage: {x: -2.475, y: 3.70, yaw: 1.570796}
+  packing: {x: 9.38, y: 3.00, yaw: 0.0}
+  quality_control: {x: 9.38, y: 6.35, yaw: 0.0}
+  maintenance: {x: -3.30, y: -5.99, yaw: -1.570796}
+  loading: {x: 3.05, y: -5.43, yaw: -1.570796}
+  charging: {x: -7.46, y: -6.29, yaw: -1.570796}
+# Reservation only. Do not spawn during mapping.
+future_obstacle: {x: 0.0, y: 0.0, width: 0.65, depth: 0.65}

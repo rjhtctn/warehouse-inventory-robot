@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.12">
+  <model name="charging_station">
+    <static>true</static>
+    <link name="body">
+      <collision name="boundary_0">
+        <pose>0 0 0.575 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.1 0.46 1.15</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_1">
+        <pose>0 0 1.19 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.1 0.46 0.08</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="charging_station_visual">
+        <geometry>
+          <mesh>
+            <uri>charging_station.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

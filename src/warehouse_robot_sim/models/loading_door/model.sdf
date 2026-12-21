@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.12">
+  <model name="loading_door">
+    <static>true</static>
+    <link name="body">
+      <collision name="boundary_0">
+        <pose>0 0 1.22 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.58 0.14 2.44</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_1">
+        <pose>-1.24 0.101 1.22 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.062 2.44</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_2">
+        <pose>1.24 0.101 1.22 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.1 0.062 2.44</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_3">
+        <pose>0 0.09 2.39 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.35 0.08 0.22</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="loading_door_visual">
+        <geometry>
+          <mesh>
+            <uri>loading_door.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

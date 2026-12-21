@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.12">
+  <model name="hub_markings">
+    <static>true</static>
+    <link name="body">
+      <visual name="hub_markings_visual">
+        <geometry>
+          <mesh>
+            <uri>hub_markings.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

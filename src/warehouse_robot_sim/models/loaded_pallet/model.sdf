@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.12">
+  <model name="loaded_pallet">
+    <static>true</static>
+    <link name="body">
+      <collision name="boundary_0">
+        <pose>0 0 0.272 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.12 0.89 0.544</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_1">
+        <pose>0 0 0.723 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.09 0.87 0.358</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="loaded_pallet_visual">
+        <geometry>
+          <mesh>
+            <uri>loaded_pallet.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

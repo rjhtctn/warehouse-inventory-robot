@@ -1,5 +1,9 @@
 <?xml version="1.0"?>
 <robot name="warehouse_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Both variants share the physical model, sensors and all control plugins. -->
+  <xacro:arg name="robot_variant" default="legacy"/>
+  <xacro:property name="variant" value="$(arg robot_variant)"/>
+  <xacro:property name="visual_path" value="${'industrial/' if variant == 'industrial' else ''}"/>
   <xacro:arg name="lidar" default="true"/>
   <xacro:arg name="camera" default="true"/>
   <xacro:arg name="imu" default="true"/>
@@ -38,7 +42,7 @@
   <xacro:fixed_joint name="base_joint" parent="base_footprint" child="base_link" xyz="0 0 0.16"/>
   <link name="base_link">
     <xacro:box_inertia mass="6.0" x="0.46" y="0.30" z="0.12" xyz="-0.04 0 0"/>
-    <visual name="body"><geometry><mesh filename="file://$(find warehouse_robot_description)/meshes/body.dae"/></geometry></visual>
+    <visual name="body"><geometry><mesh filename="file://$(find warehouse_robot_description)/meshes/${visual_path}body.dae"/></geometry></visual>
     <collision name="chassis"><origin xyz="-0.04 0 0"/><geometry><box size="0.46 0.30 0.12"/></geometry></collision>
     <collision name="equipment_cover"><origin xyz="-0.085 0 0.08"/><geometry><box size="0.29 0.24 0.04"/></geometry></collision>
     <collision name="front_bumper"><origin xyz="0.195 0 -0.025"/><geometry><box size="0.025 0.31 0.045"/></geometry></collision>
@@ -62,8 +66,30 @@
       </inertial>
       <visual name="tire"><origin rpy="${pi/2} 0 0"/><geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry><material name="rubber"/></visual>
       <visual name="hub"><origin xyz="0 ${sign*0.021} 0" rpy="${pi/2} 0 0"/><geometry><cylinder radius="0.036" length="0.003"/></geometry><material name="silver"/></visual>
-      <visual name="wheel_trim"><origin xyz="0 ${sign*0.0229} 0" rpy="${-sign*pi/2} 0 0"/><geometry><mesh filename="file://$(find warehouse_robot_description)/meshes/wheel_trim.dae"/></geometry></visual>
-      <collision name="tire"><origin rpy="${pi/2} 0 0"/><geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry></collision>
+      <visual name="wheel_trim"><origin xyz="0 ${sign*0.0229} 0" rpy="${-sign*pi/2} 0 0"/><geometry><mesh filename="file://$(find warehouse_robot_description)/meshes/${visual_path}wheel_trim.dae"/></geometry></visual>
+      <xacro:unless value="${variant == 'industrial'}">
+        <collision name="tire"><origin rpy="${pi/2} 0 0"/><geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry></collision>
+      </xacro:unless>
+      <xacro:if value="${variant == 'industrial'}">
+        <!-- A flat cylinder can roll on its inboard rim in DART. Approximate a
+             crowned tread with a centred contact strip and recessed shoulders.
+             Wheel radius, track and outer width remain the physical values. -->
+        <xacro:property name="contact_width" value="0.0002"/>
+        <xacro:property name="shoulder_width" value="${(wheel_width-contact_width)/2}"/>
+        <xacro:property name="shoulder_offset" value="${(wheel_width+contact_width)/4}"/>
+        <collision name="tire">
+          <origin rpy="${pi/2} 0 0"/>
+          <geometry><cylinder radius="${wheel_radius}" length="${contact_width}"/></geometry>
+        </collision>
+        <collision name="shoulder_positive">
+          <origin xyz="0 ${shoulder_offset} 0" rpy="${pi/2} 0 0"/>
+          <geometry><cylinder radius="${wheel_radius-0.001}" length="${shoulder_width}"/></geometry>
+        </collision>
+        <collision name="shoulder_negative">
+          <origin xyz="0 ${-shoulder_offset} 0" rpy="${pi/2} 0 0"/>
+          <geometry><cylinder radius="${wheel_radius-0.001}" length="${shoulder_width}"/></geometry>
+        </collision>
+      </xacro:if>
     </link>
     <gazebo reference="${side}_wheel_link"><mu1>1.0</mu1><mu2>1.0</mu2></gazebo>
   </xacro:macro>
@@ -82,7 +108,7 @@
   <xacro:fixed_joint name="lidar_joint" parent="base_link" child="lidar_link" xyz="0.04 0 0.185"/>
   <link name="lidar_link">
     <xacro:box_inertia mass="0.15" x="0.08" y="0.08" z="0.035"/>
-    <visual name="lidar_shell"><geometry><mesh filename="file://$(find warehouse_robot_description)/meshes/lidar_shell.dae"/></geometry></visual>
+    <visual name="lidar_shell"><geometry><mesh filename="file://$(find warehouse_robot_description)/meshes/${visual_path}lidar_shell.dae"/></geometry></visual>
     <collision><geometry><cylinder radius="0.04" length="0.035"/></geometry></collision>
   </link>
   <gazebo reference="lidar_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
@@ -101,7 +127,7 @@
   <xacro:fixed_joint name="camera_joint" parent="base_link" child="camera_link" xyz="0.16 0 0.12"/>
   <link name="camera_link">
     <xacro:box_inertia mass="0.10" x="0.04" y="0.07" z="0.04"/>
-    <visual name="camera_shell"><geometry><mesh filename="file://$(find warehouse_robot_description)/meshes/camera_shell.dae"/></geometry></visual>
+    <visual name="camera_shell"><geometry><mesh filename="file://$(find warehouse_robot_description)/meshes/${visual_path}camera_shell.dae"/></geometry></visual>
     <collision><geometry><box size="0.04 0.07 0.04"/></geometry></collision>
   </link>
   <gazebo reference="camera_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>

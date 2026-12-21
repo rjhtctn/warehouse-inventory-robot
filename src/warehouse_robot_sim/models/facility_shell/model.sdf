@@ -1,0 +1,199 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.12">
+  <model name="facility_shell">
+    <static>true</static>
+    <link name="body">
+      <collision name="boundary_0">
+        <pose>0 0 -0.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>14.64 11.84 0.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_1">
+        <pose>-7.26 0 0.9 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.12 11.6 1.8</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_2">
+        <pose>0 -5.86 0.9 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>14.64 0.12 1.8</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_3">
+        <pose>7.26 0 0.9 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.12 11.6 1.8</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_4">
+        <pose>0 5.86 0.9 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>14.64 0.12 1.8</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_5">
+        <pose>4.45 1.78 0.69 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.12 1.04 1.38</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_6">
+        <pose>4.45 4.75 0.69 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.12 2.1 1.38</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_7">
+        <pose>4.735 1.2 0.69 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.69 0.12 1.38</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_8">
+        <pose>6.84 1.2 0.69 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.72 0.12 1.38</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_9">
+        <pose>-6.4 -1.34 0.69 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.6 0.12 1.38</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_10">
+        <pose>-3.42 -1.34 0.69 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.56 0.12 1.38</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_11">
+        <pose>-2.7 -1.875 0.69 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.12 0.95 1.38</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_12">
+        <pose>-2.7 -4.775 0.69 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.12 2.05 1.38</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_13">
+        <pose>-7.08 -5.7 1.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.2 0.2 2.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_14">
+        <pose>-2.12 -5.7 1.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.2 0.2 2.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_15">
+        <pose>7.08 -5.7 1.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.2 0.2 2.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_16">
+        <pose>-7.12 -0.85 1.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.16 0.17 2.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_17">
+        <pose>-7.12 1.14 1.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.16 0.17 2.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_18">
+        <pose>-7.08 5.7 1.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.2 0.2 2.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_19">
+        <pose>-2.12 5.7 1.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.2 0.2 2.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_20">
+        <pose>7.08 5.7 1.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.2 0.2 2.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_21">
+        <pose>7.12 -0.85 1.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.16 0.17 2.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="boundary_22">
+        <pose>7.12 1.14 1.05 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.16 0.17 2.1</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="facility_shell_visual">
+        <geometry>
+          <mesh>
+            <uri>facility_shell.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>
