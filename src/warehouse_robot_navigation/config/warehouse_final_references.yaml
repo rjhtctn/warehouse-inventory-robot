@@ -1,0 +1,13 @@
+# Reference poses for this saved grid only. No autonomous missions tested.
+frame: map
+units: {position: m, yaw: rad}
+# p_map = R(yaw) p_world + [x, y]. Fitted to occupied cells for evaluation.
+# This is not a TF publisher or the time-varying map to odom correction.
+map_from_world: {x: 2.8564712, y: 0.0568868, yaw: 0.0095224}
+destinations:
+  storage: {x: 0.3464, y: 3.7332, yaw: 1.580318}
+  packing: {x: 12.2075, y: 3.1461, yaw: 0.009522}
+  quality_control: {x: 12.1756, y: 6.4959, yaw: 0.009522}
+  maintenance: {x: -0.3863, y: -5.9643, yaw: -1.561274}
+  loading: {x: 5.9580, y: -5.3438, yaw: -1.561274}
+  charging: {x: -4.5433, y: -6.3039, yaw: -1.561274}

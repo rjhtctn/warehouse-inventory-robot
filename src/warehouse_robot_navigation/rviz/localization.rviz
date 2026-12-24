@@ -1,0 +1,145 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ''
+  Enabled: true
+  Global Options:
+    Fixed Frame: map
+    Background Color: 27; 34; 46
+    Frame Rate: 10
+  Displays:
+    - Class: rviz_default_plugins/Map
+      Name: Saved warehouse map
+      Enabled: true
+      Topic:
+        Value: /map
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 1
+      Alpha: 0.9
+      Color Scheme: map
+      Draw Behind: true
+    - Class: rviz_default_plugins/RobotModel
+      Name: Warehouse robot
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+        Depth: 1
+      Visual Enabled: true
+      Collision Enabled: false
+    - Class: rviz_default_plugins/LaserScan
+      Name: Laser scan
+      Enabled: true
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 5
+      Size (m): 0.060
+      Style: Flat Squares
+      Color Transformer: FlatColor
+      Color: 0; 187; 225
+      Decay Time: 0
+    - Class: rviz_default_plugins/TF
+      Name: Frame axes
+      Enabled: true
+      Show Names: false
+      Show Arrows: false
+      Show Axes: true
+      Marker Scale: 0.12
+    - Class: rviz_default_plugins/Odometry
+      Name: Wheel odometry
+      Enabled: true
+      Topic:
+        Value: /odom
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+        Depth: 5
+        Durability Policy: Volatile
+      Keep: 25
+      Position Tolerance: 0.15
+      Angle Tolerance: 0.2
+      Covariance:
+        Value: false
+      Shape:
+        Value: Arrow
+        Color: 255; 177; 54
+        Shaft Length: 0.12
+        Shaft Radius: 0.014
+        Head Length: 0.06
+        Head Radius: 0.035
+    - Class: rviz_default_plugins/Image
+      Name: RGB camera
+      Enabled: true
+      Topic:
+        Value: /camera/image_raw
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 1
+      Transport Hint: raw
+    - Class: rviz_default_plugins/PoseWithCovariance
+      Name: AMCL estimate
+      Enabled: true
+      Topic:
+        Value: /amcl_pose
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 2
+      Shape: Arrow
+      Color: 32; 102; 255
+      Shaft Length: 0.48
+      Shaft Radius: 0.045
+      Head Length: 0.18
+      Head Radius: 0.10
+      Covariance:
+        Value: false
+    - Class: nav2_rviz_plugins/ParticleCloud
+      Name: AMCL particles
+      Enabled: true
+      Topic:
+        Value: /particle_cloud
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 2
+      Shape: Arrow (Flat)
+      Color: 216; 18; 112
+      Max Arrow Length: 0.22
+      Min Arrow Length: 0.08
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/SetInitialPose
+      Covariance x: 0.25
+      Covariance y: 0.25
+      Covariance yaw: 0.06853892
+      Topic:
+        Value: /initialpose
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 5
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Target Frame: map
+      Scale: 38
+      Angle: 0
+      X: 2.8
+      Y: 0.0
+Window Geometry:
+  Width: 1380
+  Height: 880
+  X: 20
+  Y: 40
+
