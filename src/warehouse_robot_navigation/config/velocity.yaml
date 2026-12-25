@@ -1,0 +1,6 @@
+# Parameter overrides only. Loading this file does not start a controller.
+# Use one final Twist publisher on /cmd_vel. Keep /drive/cmd_vel private to Motion Guard.
+/**:
+  ros__parameters:
+    use_sim_time: true
+    enable_stamped_cmd_vel: false
