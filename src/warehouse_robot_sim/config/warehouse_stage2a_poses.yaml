@@ -1,0 +1,10 @@
+# Measurement references for later validation. No ROS node consumes this file.
+# Positions are in Gazebo world metres, yaw in radians from +X about +Z.
+# Transform or remeasure these after mapping before using them as navigation goals.
+frame: gazebo_world
+locations:
+  storage_aisle_01_02: {x: -3.85, y: 2.85, yaw: 1.570796}
+  packing_desk:        {x: 5.78, y: 4.00, yaw: 1.570796}
+  loading_dock_02:     {x: 4.96, y: -3.84, yaw: -1.570796}
+  charging_bay:        {x: -4.90, y: -4.32, yaw: -1.570796}
+

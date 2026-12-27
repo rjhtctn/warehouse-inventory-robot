@@ -1,0 +1,100 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ''
+  Enabled: true
+  Global Options:
+    Fixed Frame: odom
+    Background Color: 27; 34; 46
+    Frame Rate: 12
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Ground (0.5 m)
+      Enabled: true
+      Cell Size: 0.5
+      Plane Cell Count: 32
+      Color: 91; 108; 128
+      Alpha: 0.55
+    - Class: rviz_default_plugins/RobotModel
+      Name: Warehouse robot
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+        Depth: 1
+      Visual Enabled: true
+      Collision Enabled: false
+    - Class: rviz_default_plugins/LaserScan
+      Name: Laser scan
+      Enabled: true
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 5
+      Size (m): 0.042
+      Style: Flat Squares
+      Color Transformer: FlatColor
+      Color: 45; 232; 193
+      Decay Time: 0
+    - Class: rviz_default_plugins/TF
+      Name: Frame axes
+      Enabled: true
+      Show Names: false
+      Show Arrows: false
+      Show Axes: true
+      Marker Scale: 0.12
+    - Class: rviz_default_plugins/Odometry
+      Name: Wheel odometry
+      Enabled: true
+      Topic:
+        Value: /odom
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+        Depth: 5
+        Durability Policy: Volatile
+      Keep: 40
+      Position Tolerance: 0.15
+      Angle Tolerance: 0.2
+      Covariance:
+        Value: false
+      Shape:
+        Value: Arrow
+        Color: 255; 177; 54
+        Shaft Length: 0.12
+        Shaft Radius: 0.014
+        Head Length: 0.06
+        Head Radius: 0.035
+    - Class: rviz_default_plugins/Image
+      Name: RGB camera
+      Enabled: true
+      Topic:
+        Value: /camera/image_raw
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 1
+      Transport Hint: raw
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Target Frame: odom
+      Distance: 6.3
+      Pitch: 1.11
+      Yaw: 0.79
+      Focal Point: {X: 0.45, Y: 0.0, Z: 0.1}
+Window Geometry:
+  Width: 1260
+  Height: 820
+  X: 20
+  Y: 40
+

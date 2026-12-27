@@ -1,0 +1,10 @@
+# Poses in the saved warehouse_final grid. Metres and radians.
+frame: map
+destinations:
+  # Face the exit at each pick-up bay to prepare for departure.
+  storage: {x: 0.3464, y: 3.7332, yaw: -1.561274}
+  maintenance: {x: -0.3863, y: -5.9643, yaw: 1.580318}
+  charging: {x: -4.5433, y: -6.3039, yaw: -1.561274}
+  corridor: {x: 4.66, y: 0.074, yaw: 0.009522}
+sequences:
+  warehouse_tour: [storage, maintenance, charging]
